@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhavani Susmitha</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e0e0d;--ink2:#3a3a38;--ink3:#7a7a76;--paper:#f7f4ee;--warm:#ede9e0;--red:#c13b20;--red-soft:#f5ebe7;--border:rgba(14,14,13,0.1);}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.6;overflow-x:hidden;}
+
+.fade{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.fade.in{opacity:1;transform:translateY(0);}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:20px 56px;display:flex;justify-content:space-between;align-items:center;background:rgba(247,244,238,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.nav-name{font-family:'Instrument Serif',serif;font-size:17px;}
+.nav-right{display:flex;align-items:center;gap:32px;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);text-decoration:none;transition:color .2s;}
+.nav-links a:hover{color:var(--red);}
+.nav-cta{font-size:12px;font-weight:500;color:white;background:var(--ink);padding:8px 18px;border-radius:3px;text-decoration:none;transition:background .2s;}
+.nav-cta:hover{background:var(--red);}
+
+/* HERO - full viewport, company strip at bottom */
+.hero-outer{min-height:100vh;display:flex;flex-direction:column;}
+.hero-wrap{flex:1;padding:130px 56px 40px;display:grid;grid-template-columns:1fr 360px;gap:80px;align-items:center;max-width:1300px;margin:0 auto;width:100%;}
+.hero-eyebrow{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:28px;display:flex;align-items:center;gap:10px;}
+.dot{width:7px;height:7px;background:var(--red);border-radius:50%;animation:blink 2.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+h1{font-family:'Instrument Serif',serif;font-size:clamp(40px,5vw,66px);line-height:1.06;letter-spacing:-2px;color:var(--ink);margin-bottom:12px;}
+h1 em{font-style:italic;color:var(--red);}
+.h1b{font-family:'Instrument Serif',serif;font-size:clamp(40px,5vw,66px);line-height:1.06;letter-spacing:-2px;color:var(--ink);margin-bottom:24px;}
+.hero-sub{font-size:16px;color:var(--ink2);font-weight:300;line-height:1.75;max-width:480px;margin-bottom:32px;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-main{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);padding:14px 28px;border-radius:3px;font-size:14px;font-weight:500;text-decoration:none;transition:all .2s;}
+.btn-main:hover{background:var(--red);transform:translateY(-1px);}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--ink);padding:14px 28px;border-radius:3px;font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--border);transition:all .2s;}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-1px);}
+
+/* HERO RIGHT */
+.hero-right{background:var(--ink);border-radius:4px;padding:36px 32px;color:var(--paper);}
+.hr-label{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,244,238,0.35);margin-bottom:24px;}
+.sr{padding:18px 0;border-bottom:1px solid rgba(247,244,238,0.08);}
+.sr:last-child{border-bottom:none;}
+.sn{font-family:'Instrument Serif',serif;font-size:36px;line-height:1;letter-spacing:-1.5px;color:var(--paper);margin-bottom:6px;}
+.sn em{color:var(--red);font-style:normal;}
+.sd{font-size:13px;color:rgba(247,244,238,0.5);font-weight:300;line-height:1.5;}
+
+/* COMPANY STRIP - pinned to bottom of hero viewport */
+.company-strip{background:var(--warm);border-top:1px solid var(--border);padding:16px 56px;display:flex;gap:0;align-items:stretch;overflow-x:auto;}
+.cs-item{display:flex;align-items:center;padding:0 28px;border-right:1px solid var(--border);white-space:nowrap;gap:8px;}
+.cs-item:first-child{padding-left:0;}
+.cs-item:last-child{border-right:none;}
+.cs-co{font-size:13px;font-weight:500;color:var(--ink);}
+.cs-role{font-size:11px;color:var(--ink3);}
+.cs-dot{font-size:10px;color:var(--ink3);}
+
+/* REST OF SECTIONS */
+.sec{padding:100px 56px;max-width:1300px;margin:0 auto;}
+.sec-dark{background:var(--ink);padding:100px 56px;}
+.sec-dark-inner{max-width:1300px;margin:0 auto;}
+.sec-warm{background:var(--warm);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:100px 56px;}
+.sec-warm-inner{max-width:1300px;margin:0 auto;}
+
+.sl{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:16px;}
+.sl-light{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(247,244,238,0.35);margin-bottom:16px;}
+h2{font-family:'Instrument Serif',serif;font-size:clamp(30px,3.8vw,44px);line-height:1.1;letter-spacing:-1px;margin-bottom:48px;color:var(--ink);}
+h2.light{color:var(--paper);}
+
+/* THINKING */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border);border:1px solid var(--border);}
+.tc{background:var(--paper);padding:36px 32px;transition:background .2s;}
+.tc:hover{background:var(--warm);}
+.ti{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:16px;}
+.tc h3{font-family:'Instrument Serif',serif;font-size:21px;letter-spacing:-.3px;margin-bottom:12px;color:var(--ink);line-height:1.2;}
+.tc p{font-size:14px;color:var(--ink2);font-weight:300;line-height:1.7;}
+
+/* CASE STUDY TABS */
+.cs-tabs{display:flex;gap:2px;margin-bottom:2px;border-bottom:1px solid rgba(247,244,238,0.1);}
+.cs-tab{padding:14px 28px;font-size:13px;font-weight:500;color:rgba(247,244,238,0.4);cursor:pointer;border:none;background:transparent;transition:all .2s;letter-spacing:.02em;border-bottom:2px solid transparent;margin-bottom:-1px;}
+.cs-tab:hover{color:rgba(247,244,238,0.7);}
+.cs-tab.active{color:var(--paper);border-bottom:2px solid var(--red);}
+.cs-panel{display:none;}
+.cs-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(247,244,238,0.06);margin-top:2px;}
+.cb{background:#161614;padding:40px 36px;}
+.cb.full{grid-column:1/-1;}
+.cb-label{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:14px;}
+.cb h3{font-family:'Instrument Serif',serif;font-size:22px;letter-spacing:-.3px;color:var(--paper);margin-bottom:14px;line-height:1.2;}
+.cb p{font-size:14px;color:rgba(247,244,238,0.55);font-weight:300;line-height:1.8;}
+.cb ul{list-style:none;margin-top:12px;}
+.cb ul li{font-size:14px;color:rgba(247,244,238,0.55);font-weight:300;line-height:1.8;padding-left:18px;position:relative;}
+.cb ul li::before{content:'→';position:absolute;left:0;color:var(--red);font-size:12px;}
+.cs-stat-row{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(247,244,238,0.06);}
+.css{background:#1a1a18;padding:28px;}
+.cssn{font-family:'Instrument Serif',serif;font-size:40px;line-height:1;letter-spacing:-1.5px;color:var(--paper);margin-bottom:6px;}
+.cssn em{color:var(--red);font-style:normal;}
+.cssd{font-size:12px;color:rgba(247,244,238,0.4);font-weight:300;line-height:1.5;}
+.cs-link{display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-size:13px;font-weight:500;color:var(--red);text-decoration:none;transition:gap .2s;}
+.cs-link:hover{gap:14px;}
+
+/* BUILT RECENTLY */
+.built-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);border:1px solid var(--border);}
+.built-card{background:var(--paper);padding:36px 32px;display:flex;flex-direction:column;transition:background .2s;}
+.built-card:hover{background:var(--warm);}
+.built-tag{display:inline-flex;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:100px;margin-bottom:14px;width:fit-content;background:var(--red-soft);color:var(--red);border:1px solid rgba(193,59,32,0.15);}
+.built-card h3{font-family:'Instrument Serif',serif;font-size:22px;color:var(--ink);margin-bottom:10px;line-height:1.2;letter-spacing:-.3px;}
+.built-desc{font-size:14px;color:var(--ink2);line-height:1.75;margin-bottom:18px;flex:1;font-weight:300;}
+.built-proof{display:flex;flex-direction:column;gap:6px;margin-bottom:22px;padding:14px 16px;background:var(--warm);border-left:2px solid var(--red);}
+.built-proof span{font-size:12px;color:var(--ink2);}
+.built-cta{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--paper);padding:12px 22px;border-radius:3px;font-size:13px;font-weight:500;text-decoration:none;transition:all .2s;align-self:flex-start;}
+.built-cta:hover{background:var(--red);transform:translateY(-1px);}
+
+/* ASPIRE */
+.aspire-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);border:1px solid var(--border);}
+.ag{background:var(--paper);padding:36px 32px;transition:background .2s;}
+.ag:hover{background:var(--warm);}
+.ag-label{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin-bottom:14px;}
+.ag h3{font-family:'Instrument Serif',serif;font-size:20px;letter-spacing:-.3px;margin-bottom:12px;color:var(--ink);line-height:1.2;}
+.ag p{font-size:14px;color:var(--ink2);font-weight:300;line-height:1.7;}
+
+/* EXPERIENCE */
+.egrid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border);border:1px solid var(--border);}
+.ec{background:var(--paper);padding:40px 36px;transition:background .2s;}
+.ec:hover{background:var(--warm);}
+.ec-co{font-family:'Instrument Serif',serif;font-size:26px;letter-spacing:-.5px;color:var(--ink);margin-bottom:4px;}
+.ec-meta{font-size:12px;color:var(--ink3);letter-spacing:.04em;margin-bottom:16px;}
+.ec-p{font-size:14px;color:var(--ink2);font-weight:300;line-height:1.7;margin-bottom:20px;}
+.badges{display:flex;flex-wrap:wrap;gap:8px;}
+.badge{font-size:11px;font-weight:500;padding:4px 10px;background:var(--warm);border:1px solid var(--border);border-radius:100px;color:var(--ink2);}
+.badge.gold{background:#fdf8e7;border-color:rgba(180,145,10,0.25);color:#8a6d0a;}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(247,244,238,0.06);border:1px solid rgba(247,244,238,0.06);margin-bottom:2px;}
+.skill-card{background:#161614;padding:28px 24px;}
+.skill-label{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:14px;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.skill-tag{font-size:12px;padding:4px 10px;background:rgba(247,244,238,0.05);border:1px solid rgba(247,244,238,0.08);border-radius:100px;color:rgba(247,244,238,0.55);font-weight:300;}
+.certs-row{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:rgba(247,244,238,0.06);}
+.cert-card{background:#1a1a18;padding:22px 28px;display:flex;align-items:center;gap:16px;}
+.cert-icon{width:40px;height:40px;border-radius:8px;background:rgba(193,59,32,0.1);border:1px solid rgba(193,59,32,0.2);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.cert-name{font-size:14px;font-weight:500;color:var(--paper);margin-bottom:2px;}
+.cert-sub{font-size:12px;color:rgba(247,244,238,0.35);}
+
+/* CONTACT */
+.contact-section{background:var(--red);padding:120px 56px;text-align:center;}
+.contact-section h2{color:white;margin-bottom:12px;}
+.contact-sub{font-size:18px;color:rgba(255,255,255,0.75);margin-bottom:48px;font-weight:300;max-width:540px;margin-left:auto;margin-right:auto;}
+.contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+.cbtn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:3px;font-size:14px;font-weight:500;text-decoration:none;transition:all .2s;}
+.cbtn.white{background:white;color:var(--red);}
+.cbtn.white:hover{background:var(--paper);transform:translateY(-2px);}
+.cbtn.outline{border:1px solid rgba(255,255,255,0.4);color:white;}
+.cbtn.outline:hover{border-color:white;transform:translateY(-2px);}
+
+footer{background:#0a0a09;padding:24px 56px;display:flex;justify-content:space-between;align-items:center;}
+footer p{font-size:12px;color:rgba(255,255,255,0.25);}
+
+@media(max-width:900px){
+  nav{padding:16px 24px;}
+  .nav-links{display:none;}
+  .hero-wrap{grid-template-columns:1fr;padding:120px 24px 32px;gap:40px;}
+  .hero-right{display:none;}
+  .company-strip{padding:14px 24px;}
+  .sec,.sec-dark,.sec-warm,.aspire-section,.contact-section{padding:72px 24px;}
+  .tgrid,.egrid,.aspire-grid,.built-grid,.skills-grid,.certs-row{grid-template-columns:1fr;}
+  .cs-panel.active{grid-template-columns:1fr;}
+  .cs-stat-row{grid-template-columns:1fr 1fr;}
+  footer{padding:20px 24px;flex-direction:column;gap:8px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<nav id="mainnav">
+  <div class="nav-name">Bhavani Susmitha</div>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="#work">Systems Built</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#background">Background</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<div class="hero-outer">
+  <div class="hero-wrap">
+    <div class="fade">
+      <div class="hero-eyebrow"><div class="dot"></div>Available for fintech and AI ops roles</div>
+      <h1>I own messy problems.</h1>
+      <div class="h1b">Then I build the <em>system</em> that solves them.</div>
+      <p class="hero-sub">Hi, I am Bhavani. Four years at the intersection of ops, product, and leadership at fintechs across India and globally. Two CEO offices. Products used by millions. Hands-on experience designing and shipping AI-powered systems, from product strategy to live deployment.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn-main">See the work</a>
+        <a href="https://payments-ops-intelligence.streamlit.app" target="_blank" class="btn-ghost">Try a live system</a>
+      </div>
+    </div>
+    <div class="hero-right fade">
+      <div class="hr-label">Track record</div>
+      <div class="sr">
+        <div class="sn">2<em>x</em></div>
+        <div class="sd">Fast-track promotions at two companies. Manager at CtrlS in 9 months, Manager at IIFL in 10 months.</div>
+      </div>
+      <div class="sr">
+        <div class="sn">1 <em>to</em> 4.6</div>
+        <div class="sd">App store rating at IIFL. Started with a broken 1-star app. Today 4.6 stars with 11,000 ratings.</div>
+      </div>
+      <div class="sr">
+        <div class="sn">28<em>%</em></div>
+        <div class="sd">Uplift in transaction success rates after rebuilding payment orchestration end to end.</div>
+      </div>
+      <div class="sr">
+        <div class="sn">4.6<em>M</em></div>
+        <div class="sd">Customer base the IIFL products were built for. Rural, mobile-first, skeptical of digital payments.</div>
+      </div>
+    </div>
+  </div>
+  <div class="company-strip fade">
+    <div class="cs-item">
+      <span class="cs-co">Revolut</span>
+      <span class="cs-dot">·</span>
+      <span class="cs-role">Strategy and Ops</span>
+    </div>
+    <div class="cs-item">
+      <span class="cs-co">CtrlS Datacenters</span>
+      <span class="cs-dot">·</span>
+      <span class="cs-role">CEO Office, Manager in 9 months</span>
+    </div>
+    <div class="cs-item">
+      <span class="cs-co">IIFL Finance</span>
+      <span class="cs-dot">·</span>
+      <span class="cs-role">CEO Office, Sole Champion Performer</span>
+    </div>
+    <div class="cs-item">
+      <span class="cs-co">IIM Ahmedabad</span>
+      <span class="cs-dot">·</span>
+      <span class="cs-role">MBA, Strategy and Operations</span>
+    </div>
+    <div class="cs-item">
+      <span class="cs-co">IIT Patna</span>
+      <span class="cs-dot">·</span>
+      <span class="cs-role">B.Tech</span>
+    </div>
+  </div>
+</div>
+
+<!-- HOW I THINK -->
+<section class="sec fade" id="thinking">
+  <div class="sl">How I think</div>
+  <h2>Three rules I operate by.</h2>
+  <div class="tgrid">
+    <div class="tc">
+      <div class="ti">Rule 01</div>
+      <h3>Go to the source before building anything</h3>
+      <p>When the IIFL app had a 1-star rating, I did not start with a roadmap. I took the onboarding journey myself, found failing APIs, then went to rural branches to sit with actual customers. The real problem was trust, not features. If they did not trust the system, nothing else mattered.</p>
+    </div>
+    <div class="tc">
+      <div class="ti">Rule 02</div>
+      <h3>Own the whole problem, not your slice of it</h3>
+      <p>I was handed a WhatsApp bot project. I noticed the customer journey was broken across three touchpoints. I took ownership of all three. The mandate expands when you show you can see the whole picture and are willing to be accountable for it.</p>
+    </div>
+    <div class="tc">
+      <div class="ti">Rule 03</div>
+      <h3>If it repeats, build the system once</h3>
+      <p>Weekly reports, escalation checks, reconciliation runs. If a smart person is doing this manually every cycle, that is a system design failure. I would rather spend two weeks building the system than two years doing the work it was meant to replace.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEMS BUILT -->
+<section class="sec-dark fade" id="work">
+  <div class="sec-dark-inner">
+    <div class="sl-light">Systems built</div>
+    <h2 class="light">Two problems. Deep work. Real outcomes.</h2>
+    <div class="cs-tabs">
+      <button class="cs-tab active" onclick="switchTab(0)">IIFL Customer Platform Rebuild</button>
+      <button class="cs-tab" onclick="switchTab(1)">OpsPulse: CFD Trading Ops Case Study</button>
+    </div>
+
+    <div class="cs-panel active" id="tab-0">
+      <div class="cb full">
+        <div class="cb-label">The situation</div>
+        <h3>A 1-star app. A 4.6M customer base. And a trust problem nobody had named yet.</h3>
+        <p>IIFL Finance had a mobile app with under 10,000 active users out of a 4.6 million customer base. The reviews were brutal. Customers, largely rural, mobile-first, and deeply skeptical of digital payments, were dropping off at every step. The company knew something was broken. Nobody had gone deep enough to understand why.</p>
+      </div>
+      <div class="cb">
+        <div class="cb-label">What I found</div>
+        <h3>The problem was trust, not features</h3>
+        <p>I took the onboarding journey myself and found several APIs failing silently. Then I went to branches in rural locations and sat with customers. What I found: the app felt foreign and unsafe to people who had never trusted a digital payment system. If they did not trust the system, nothing else mattered. WhatsApp was not a feature request. It was the one channel they already trusted.</p>
+      </div>
+      <div class="cb">
+        <div class="cb-label">What I owned</div>
+        <h3>Three products. One unified journey. End to end.</h3>
+        <ul>
+          <li>Rebuilt the mobile app from scratch, fixed failing APIs, redesigned payment orchestration and retry logic, added high-impact CTAs</li>
+          <li>Built a WhatsApp bot with Haptik AI, identified the right AI partner, drove the integration end to end with both tech teams</li>
+          <li>Unified the customer portal so the experience was consistent across all three touchpoints regardless of channel</li>
+          <li>Led an 18-person cross-functional team across software, risk, compliance, product, and tech throughout the entire build</li>
+          <li>Wrote all specs, created wireframes, ran A/B testing, built and executed GTM, managed post-launch monitoring</li>
+        </ul>
+      </div>
+      <div class="cs-stat-row">
+        <div class="css">
+          <div class="cssn">1 <em>to</em> 4.6</div>
+          <div class="cssd">App store rating. From 1-star reviews to 4.6 stars with 11,000 ratings.</div>
+        </div>
+        <div class="css">
+          <div class="cssn">28<em>%</em></div>
+          <div class="cssd">Uplift in transaction success rates after rebuilding payment orchestration and retry logic.</div>
+        </div>
+        <div class="css">
+          <div class="cssn">30<em>%</em></div>
+          <div class="cssd">Reduction in support costs post WhatsApp bot launch. Payment timeliness improved 15%.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cs-panel" id="tab-1">
+      <div class="cb full">
+        <div class="cb-label">The brief</div>
+        <h3>Design a unified ops dashboard and workflow automation layer for a large CFD trading platform operating across 18+ regulators.</h3>
+        <p>The company processes billions in daily trading volume across 4 fragmented platforms, 2M+ clients, and 26 countries. The ops team runs almost entirely on manual processes. Every case takes 25 to 45 minutes. Audit prep takes 3 to 5 days. No unified view, no SLA tracking, no audit trail. This was given as an interview case study. I went further than a deck.</p>
+      </div>
+      <div class="cb">
+        <div class="cb-label">The diagnosis</div>
+        <h3>Four platforms, 18+ regulators, zero unified view. Manual ops at this scale is not inefficiency. It is risk.</h3>
+        <ul>
+          <li>25 to 45 minutes per case across 4 separate logins with no cross-system linking</li>
+          <li>STP rate of approximately 40%, meaning 60% of settlements need manual handling</li>
+          <li>Audit prep takes 3 to 5 days of manual reconstruction for every regulator query</li>
+          <li>No SLA visibility, no early warning, no capacity to absorb new deal flows</li>
+        </ul>
+      </div>
+      <div class="cb">
+        <div class="cb-label">The solution</div>
+        <h3>Three pillars. One unified platform. Built and deployed.</h3>
+        <ul>
+          <li>Centralise: unified event stream across all 4 platforms, one client ID, real-time, PII masked at ingestion</li>
+          <li>Automate: no-code trigger to action workflow builder, ops-owned, zero engineering tickets, SLA timers with auto-escalation</li>
+          <li>Comply: immutable audit log, one-click regulator reports for 18+ regulators</li>
+          <li>Then I built the prototype. 8 interactive modules, fully deployed. Showing beats telling.</li>
+        </ul>
+        <a href="https://opspulse-sable.vercel.app/" target="_blank" class="cs-link">Open live prototype</a>
+      </div>
+      <div class="cs-stat-row">
+        <div class="css">
+          <div class="cssn">40<em>%</em></div>
+          <div class="cssd">STP rate at baseline. Target: 85%+ after delivery.</div>
+        </div>
+        <div class="css">
+          <div class="cssn">45<em>m</em></div>
+          <div class="cssd">Per case today. After the system: under 2 minutes.</div>
+        </div>
+        <div class="css">
+          <div class="cssn">5<em>d</em></div>
+          <div class="cssd">Audit prep today. After the system: 30 minutes, one click.</div>
+        </div>
+      </div>
+      <div class="cb full">
+        <div class="cb-label">What I submitted</div>
+        <h3>Not just a strategy. A working prototype with 8 interactive modules.</h3>
+        <p>Most candidates submit a deck. I submitted a full product strategy with RICE prioritisation, phased roadmap, contingency plans for every failure scenario, and a live deployed prototype covering every element of the problem statement. The prototype is live right now.</p>
+        <a href="https://opspulse-sable.vercel.app/" target="_blank" class="cs-link">Open OpsPulse</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILT RECENTLY -->
+<section class="sec fade">
+  <div class="sl">What I have built recently</div>
+  <h2>Two AI systems. Live now. Try them.</h2>
+  <div class="built-grid">
+    <div class="built-card">
+      <div class="built-tag">AI-powered ops tool</div>
+      <h3>Payments Ops Intelligence Dashboard</h3>
+      <p class="built-desc">Upload any transaction CSV. The system flags anomalies, surfaces escalation signals, identifies regional failure patterns, and writes your Monday ops brief. What takes 2 to 3 hours manually, done in under 60 seconds.</p>
+      <div class="built-proof">
+        <span>Anomaly detection and escalation flagging</span>
+        <span>AI-generated weekly ops narrative</span>
+        <span>Works with any transaction dataset</span>
+      </div>
+      <a href="https://payments-ops-intelligence.streamlit.app" target="_blank" class="built-cta">Open dashboard</a>
+    </div>
+    <div class="built-card">
+      <div class="built-tag">AI-powered strategy tool</div>
+      <h3>Fintech Competitive Brief Generator</h3>
+      <p class="built-desc">Enter any fintech company, pick your focus, get an analyst-grade competitive teardown in seconds. Covers product gaps, pricing signals, SEA market fit, and recommended actions. Built for strategy teams prepping for leadership reviews.</p>
+      <div class="built-proof">
+        <span>Full competitive teardown in seconds</span>
+        <span>SEA market fit analysis</span>
+        <span>Threat level and recommended actions</span>
+      </div>
+      <a href="https://competitive-brief-generator.streamlit.app/" target="_blank" class="built-cta">Open generator</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I WOULD DO -->
+<section class="sec-warm fade">
+  <div class="sec-warm-inner">
+    <div class="sl">If I joined your team</div>
+    <h2>What I would focus on in the first 90 days.</h2>
+    <div class="aspire-grid">
+      <div class="ag">
+        <div class="ag-label">Week 1 to 2</div>
+        <h3>Go to the source</h3>
+        <p>Before touching any process or system, I would spend the first two weeks understanding where the actual friction is. Talking to the ops team, sitting with CS, looking at transaction failure patterns, finding the problems that do not show up in dashboards.</p>
+      </div>
+      <div class="ag">
+        <div class="ag-label">Week 3 to 6</div>
+        <h3>Map what repeats</h3>
+        <p>Every ops team has workflows done manually because nobody has had time to fix them. I would identify the top three and come back with a concrete build plan for each. Not a deck, an actual spec.</p>
+      </div>
+      <div class="ag">
+        <div class="ag-label">Week 6 to 12</div>
+        <h3>Ship something real</h3>
+        <p>I work best when I am accountable for an outcome, not just a workstream. By week 12, I would want to have shipped at least one system that reduces manual work, improves escalation speed, or surfaces something the team was not seeing before.</p>
+      </div>
+      <div class="ag">
+        <div class="ag-label">Ongoing</div>
+        <h3>Stay close to decisions</h3>
+        <p>The best StratOps work happens close to leadership, where the ambiguous high-stakes problems live. That is where I have done my best work at IIFL and CtrlS. That is where I want to operate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sec fade" id="background">
+  <div class="sl">Background</div>
+  <h2>Where the track record comes from.</h2>
+  <div class="egrid">
+    <div class="ec">
+      <div class="ec-co">Revolut</div>
+      <div class="ec-meta">Strategy and Ops</div>
+      <p class="ec-p">Worked inside one of the world's fastest-growing fintechs, operating across 35+ markets. Learned what high-velocity ops looks like at global fintech scale. Moved on when the fit was not right.</p>
+      <div class="badges">
+        <span class="badge">Fintech</span>
+        <span class="badge">Global Ops</span>
+        <span class="badge">35+ markets</span>
+      </div>
+    </div>
+    <div class="ec">
+      <div class="ec-co">CtrlS Datacenters</div>
+      <div class="ec-meta">CEO Office, Corp Strategy, Promoted in 9 months</div>
+      <p class="ec-p">The go-to person for everything the CEO needed, from investor diligence to GTM strategy to financial models and new business verticals. Worked directly out of the CEO office on high-stakes decisions. Promoted to Manager in 9 months.</p>
+      <div class="badges">
+        <span class="badge">CEO Office</span>
+        <span class="badge">Corp Strategy</span>
+        <span class="badge gold">Promoted in 9 months</span>
+      </div>
+    </div>
+    <div class="ec">
+      <div class="ec-co">IIFL Finance</div>
+      <div class="ec-meta">CEO Office, Manager, Promoted in 10 months</div>
+      <p class="ec-p">Sole Champion Performer across my entire MT cohort. Owned the end-to-end rebuild of IIFL's customer-facing digital platform, three products, 18-person team, reporting to CEO. Promoted to Manager in 10 months.</p>
+      <div class="badges">
+        <span class="badge">CEO Office</span>
+        <span class="badge">Product and Ops</span>
+        <span class="badge gold">Sole Champion Performer</span>
+        <span class="badge gold">Promoted in 10 months</span>
+      </div>
+    </div>
+    <div class="ec">
+      <div class="ec-co">IIM Ahmedabad</div>
+      <div class="ec-meta">MBA, Strategy and Operations</div>
+      <p class="ec-p">MBA from India's top-ranked business school. B.Tech from IIT Patna. CFA Level 1 and FRM Part 1 certified.</p>
+      <div class="badges">
+        <span class="badge gold">IIM Ahmedabad</span>
+        <span class="badge">IIT Patna</span>
+        <span class="badge">CFA Level 1</span>
+        <span class="badge">FRM Part 1</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="sec-dark fade" id="skills">
+  <div class="sec-dark-inner">
+    <div class="sl-light">Skills and tools</div>
+    <h2 class="light">What I bring to the table.</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-label">Strategy and Ops</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Product Strategy</span>
+          <span class="skill-tag">StratOps</span>
+          <span class="skill-tag">Product Roadmapping</span>
+          <span class="skill-tag">Agile and Scrum</span>
+          <span class="skill-tag">OKR Frameworks</span>
+          <span class="skill-tag">Financial Modelling</span>
+          <span class="skill-tag">Investor Diligence</span>
+          <span class="skill-tag">GTM Strategy</span>
+          <span class="skill-tag">Operations Design</span>
+          <span class="skill-tag">Process Automation</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Product and Design</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Product Development</span>
+          <span class="skill-tag">Wireframing</span>
+          <span class="skill-tag">User Research</span>
+          <span class="skill-tag">A/B Testing</span>
+          <span class="skill-tag">API Integration</span>
+          <span class="skill-tag">Spec Writing</span>
+          <span class="skill-tag">Cross-functional Leadership</span>
+          <span class="skill-tag">Figma</span>
+          <span class="skill-tag">UX Design</span>
+          <span class="skill-tag">Post-launch Monitoring</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Data and Analytics</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">SQL and MySQL</span>
+          <span class="skill-tag">Google Analytics</span>
+          <span class="skill-tag">Mixpanel</span>
+          <span class="skill-tag">Appsflyer</span>
+          <span class="skill-tag">Google Looker</span>
+          <span class="skill-tag">Google Tag Manager</span>
+          <span class="skill-tag">HotJar</span>
+          <span class="skill-tag">Pandas</span>
+          <span class="skill-tag">RESTful APIs</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Tools and Platforms</div>
+        <div class="skill-tags">
+          <span class="skill-tag">JIRA</span>
+          <span class="skill-tag">Confluence</span>
+          <span class="skill-tag">Miro</span>
+          <span class="skill-tag">Asana</span>
+          <span class="skill-tag">Airtable</span>
+          <span class="skill-tag">Zendesk</span>
+          <span class="skill-tag">Intercom</span>
+          <span class="skill-tag">Zapier</span>
+          <span class="skill-tag">ManyChat</span>
+          <span class="skill-tag">Slack</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">AI and Automation</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Claude API</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">Streamlit</span>
+          <span class="skill-tag">AI Workflow Automation</span>
+          <span class="skill-tag">Chatbot Integration</span>
+          <span class="skill-tag">LLM-powered Systems</span>
+          <span class="skill-tag">Vercel Deployment</span>
+          <span class="skill-tag">Git</span>
+          <span class="skill-tag">HTML and CSS</span>
+          <span class="skill-tag">Flask</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-label">Finance and Risk</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Financial Analysis</span>
+          <span class="skill-tag">Business Modelling</span>
+          <span class="skill-tag">Risk Frameworks</span>
+          <span class="skill-tag">Lending Operations</span>
+          <span class="skill-tag">Payments Infrastructure</span>
+          <span class="skill-tag">Compliance Ops</span>
+          <span class="skill-tag">KYC Workflows</span>
+          <span class="skill-tag">Market Analysis</span>
+        </div>
+      </div>
+    </div>
+    <div class="certs-row">
+      <div class="cert-card">
+        <div class="cert-icon">&#127891;</div>
+        <div>
+          <div class="cert-name">CFA Level 1</div>
+          <div class="cert-sub">CFA Institute, Passed</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">&#127891;</div>
+        <div>
+          <div class="cert-name">FRM Part 1</div>
+          <div class="cert-sub">GARP, Passed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section fade" id="contact">
+  <h2>If you are building in fintech and have messy problems that need solving, let us talk.</h2>
+  <p class="contact-sub">Open to StratOps, Product, and Ops roles at high-growth fintechs in SEA and beyond.</p>
+  <div class="contact-links">
+    <a href="https://www.linkedin.com/in/bhavanisusmitha" target="_blank" class="cbtn white">Connect on LinkedIn</a>
+    <a href="mailto:bhavanisusmitha1720@gmail.com" class="cbtn outline">bhavanisusmitha1720@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <p>Bhavani Susmitha, IIM Ahmedabad, Ex-Revolut, Ex-CtrlS, Ex-IIFL</p>
+  <p>Built from scratch, April 2026</p>
+</footer>
+
+<script>
+function switchTab(n){
+  document.querySelectorAll(".cs-tab").forEach((t,i)=>t.classList.toggle("active",i===n));
+  document.querySelectorAll(".cs-panel").forEach((p,i)=>p.classList.toggle("active",i===n));
+}
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");obs.unobserve(e.target);}});
+},{threshold:0.08});
+document.querySelectorAll(".fade").forEach(el=>obs.observe(el));
+window.addEventListener("scroll",()=>{
+  document.getElementById("mainnav").classList.toggle("scrolled",window.scrollY>20);
+});
+</script>
+</body>
+</html>
